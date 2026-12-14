@@ -1,0 +1,16 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+pydantic-settings>=2.4
+orjson>=3.10
+aio-pika>=9.4
+aiokafka>=0.11
+asyncpg>=0.29
+redis>=5.0.1
+PyJWT[crypto]>=2.9
+anthropic>=0.40
+openai>=1.40
+prometheus-client>=0.20
+opentelemetry-sdk>=1.26
+opentelemetry-exporter-otlp-proto-grpc>=1.26
+opentelemetry-instrumentation-fastapi>=0.47b0

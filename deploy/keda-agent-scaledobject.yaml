@@ -1,0 +1,20 @@
+# Kubernetes example: scale an agent Deployment on RabbitMQ queue depth (not CPU).
+# Requires KEDA (https://keda.sh) installed in the cluster. Copy once per agent type.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: agent-research
+spec:
+  scaleTargetRef:
+    name: agent-research          # your Deployment
+  minReplicaCount: 1
+  maxReplicaCount: 20
+  triggers:
+    - type: rabbitmq
+      metadata:
+        protocol: amqp
+        queueName: agent.research
+        mode: QueueLength
+        value: "20"               # aim for ~20 waiting tasks per replica
+      authenticationRef:
+        name: rabbitmq-trigger-auth   # TriggerAuthentication holding the AMQP URL
